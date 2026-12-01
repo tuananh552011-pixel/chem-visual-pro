@@ -407,6 +407,47 @@
 
     <script src="ND CẬP NHẬT/danh_muc_cac_lop.js"></script>
     <script src="ND CẬP NHẬT/noi_dung_chi_tiet.js"></script>
+   <script>
+    // Hàm mở chi tiết bài học từ danh sách
+    window.openLesson = function(lessonId, lessonName) {
+        try {
+            const data = typeof lessonContents !== 'undefined' ? lessonContents[lessonId] : null;
+            if (!data) {
+                alert("Nội dung bài học này đang được cập nhật!");
+                return;
+            }
+
+            // Đổi giao diện sang view-lesson
+            ['view-home', 'view-curriculum', 'view-lesson'].forEach(v => {
+                const el = document.getElementById(v);
+                if(el) el.classList.add('hidden');
+            });
+            const viewLesson = document.getElementById('view-lesson');
+            if(viewLesson) viewLesson.classList.remove('hidden');
+
+            // Gắn dữ liệu
+            document.getElementById('lesson-title').innerText = data.title || lessonName;
+            document.getElementById('lesson-subtitle').innerText = data.chapterInfo || "";
+            document.getElementById('lesson-content-body').innerHTML = data.noidung || "";
+            
+            // Nếu dùng giao diện chia đôi (Split-screen), gọi hàm mở
+            if (typeof openSplitLesson === 'function') {
+                openSplitLesson(lessonName, data.noidung);
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+            console.error("Lỗi khi mở bài học:", err);
+            alert("Lỗi mở bài học. Nhấn F12 kiểm tra.");
+        }
+    };
+    
+    // Nút quay lại
+    window.backToGrade = function() {
+        document.getElementById('view-lesson').classList.add('hidden');
+        document.getElementById('view-curriculum').classList.remove('hidden');
+    };
+</script>
     <script src="Khung code/app.js"></script>
 </body>
 </html>
