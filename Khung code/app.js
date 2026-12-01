@@ -260,23 +260,87 @@ function goHome() {
 }
 
 function selectGrade(grade) {
-    document.querySelectorAll('.grade-toggle-btn').forEach(btn => {
-        if (btn.innerText.trim() == grade) btn.classList.add('active');
-        else btn.classList.remove('active');
-    });
-    hideAllViews();
-    
-    if (gradeDataMap[grade] && gradeDataMap[grade].length > 0) {
-        currentActiveGrade = grade;
-        document.getElementById('grade-title').innerText = gradeInfoMap[grade].title;
-        document.getElementById('grade-subtitle').innerText = gradeInfoMap[grade].subtitle;
-        renderGrade(grade);
-        document.getElementById('view-grade-content').classList.remove('hidden');
-        showToast('Đã tải nội dung ' + gradeInfoMap[grade].title, 'success');
-    } else {
-        const comingSoonView = document.getElementById('view-comingsoon');
-        comingSoonView.classList.remove('hidden');
-        comingSoonView.classList.add('flex');
+    try {
+        // 1. Ẩn tất cả các màn hình đang hiển thị
+        const views = ['view-home', 'view-curriculum', 'view-lesson'];
+        views.forEach(v => {
+            const el = document.getElementById(v);
+            if(el) el.classList.add('hidden');
+        });
+
+        // 2. Chuyển đổi tham số thành khóa đúng chuẩn (Ví dụ: 10 -> 'Lớp 10')
+        const gradeKey = (typeof grade === 'number' || !isNaN(grade)) ? 'Lớp ' + grade : grade;
+
+        // 3. Tìm vùng chứa danh sách bài học
+        const curView = document.getElementById('view-curriculum');
+        if(!curView) {
+            console.error("LỖI: Mất thẻ <div id='view-curriculum'> trong index.html!");
+            alert("Thiếu khung hiển thị danh sách bài học trong giao diện!");
+            return;
+        }
+
+        // 4. Lấy dữ liệu từ file danh_muc_cac_lop.js
+        const data = typeof gradeDataMap !== 'undefined' ? gradeDataMap[gradeKey] : null;
+
+        // 5. Nếu chưa có dữ liệu hoặc danh sách trống (hiện màn hình đang cập nhật)
+        if (!data || data.length === 0) {
+            curView.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-[70vh] text-center px-4">
+                    <i class="fa-solid fa-person-digging text-6xl text-amber-400 mb-6 animate-bounce"></i>
+                    <h2 class="text-3xl font-bold text-slate-800 dark:text-white mb-3">Nội dung đang được cập nhật</h2>
+                    <p class="text-slate-500 dark:text-gray-400 text-lg mb-8 max-w-md mx-auto">
+                        Dữ liệu khóa học cho ${gradeKey} sẽ sớm được tải lên. Bạn vui lòng quay lại sau nhé!
+                    </p>
+                    <button onclick="goHome()" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-full hover:bg-blue-700 transition-colors shadow-lg hover:shadow-blue-500/30">
+                        <i class="fa-solid fa-house mr-2"></i> Quay lại Trang chủ
+                    </button>
+                </div>
+            `;
+            curView.classList.remove('hidden');
+            return;
+        }
+
+        // 6. Nếu có dữ liệu thì tự động vẽ giao diện danh sách chương/bài học
+        let htmlContent = `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+                <h1 class="text-3xl font-extrabold text-slate-800 dark:text-white mb-8 border-l-4 border-blue-500 pl-4">
+                    Chương trình ${gradeKey}
+                </h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        `;
+        
+        data.forEach(chapter => {
+            htmlContent += `
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-gray-700 hover:shadow-xl transition-shadow duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${chapter.color || 'from-blue-500 to-blue-700'} text-white flex items-center justify-center text-xl mb-5 shadow-inner">
+                        <i class="fa-solid ${chapter.icon || 'fa-book'}"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-800 dark:text-white mb-4 line-clamp-2" title="${chapter.title}">${chapter.title}</h2>
+                    <ul class="space-y-2">
+            `;
+            chapter.lessons.forEach(lesson => {
+                htmlContent += `
+                        <li>
+                            <button onclick="openLesson('${lesson.id}', '${lesson.name}')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-slate-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-3 group">
+                                <i class="fa-solid fa-play text-xs text-slate-300 dark:text-gray-600 group-hover:text-blue-500 transition-colors"></i> 
+                                <span class="flex-1 font-medium">${lesson.name}</span>
+                            </button>
+                        </li>
+                `;
+            });
+            htmlContent += `</ul></div>`;
+        });
+        htmlContent += `</div></div>`;
+        
+        curView.innerHTML = htmlContent;
+        curView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' }); // Cuộn lên đầu trang
+        
+    } catch (err) {
+        console.error("Lỗi crash khi mở Lớp:", err);
+        alert("Hệ thống gặp sự cố khi tải dữ liệu! Vui lòng ấn F12 để kiểm tra lỗi.");
+    }
+}
     }
 }
 
