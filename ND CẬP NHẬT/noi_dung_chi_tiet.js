@@ -1203,3 +1203,253 @@ const lessonContents = {
                 baitap: generateQuiz('c1_g12', [{q: "Phản ứng ester hóa có đặc điểm gì?", opts: ["Là phản ứng một chiều", "Là phản ứng thuận nghịch", "Xảy ra cực kỳ nhanh", "Không cần xúc tác"], ans: "B", exp: "Phản ứng ester hóa giữa acid và alcohol là phản ứng thuận nghịch, cần xúc tác H2SO4 đặc."}])
             }
         };
+const lessonContents = {
+    "c0-l0": {
+        title: "Hóa học và Phương pháp nghiên cứu",
+        chapterInfo: "Bài Mở Đầu",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-slate-50 dark:bg-gray-800 rounded-xl border border-slate-200 dark:border-gray-700 mb-6">
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3">1. Đối tượng nghiên cứu</h3>
+                <p>Hóa học nghiên cứu 4 khía cạnh chính của chất: <strong>Thành phần, Cấu trúc, Tính chất, và Sự biến đổi</strong>.</p>
+            </div>
+            <div class="p-5 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800 mb-6">
+                <h3 class="text-xl font-bold text-blue-700 dark:text-blue-300 mb-3">2. Quy trình nghiên cứu (7 Bước)</h3>
+                <p>Ghi nhớ chuỗi 7 bước chuẩn: <em>Quan sát &rarr; Giả thuyết &rarr; Kế hoạch &rarr; Tiến hành &rarr; Phân tích &rarr; So sánh &rarr; Báo cáo</em>.</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c0-l0', [{q: 'Đối tượng nghiên cứu chính của Hóa học là gì?', opts: ['Năng lượng và lực', 'Chất và sự biến đổi của chất', 'Cấu tạo Trái Đất', 'Sinh vật sống'], ans: 'B', exp: 'Hóa học là ngành khoa học tự nhiên chuyên nghiên cứu về chất, sự biến đổi của chất và các hiện tượng kèm theo.'}])"
+    },
+
+    "c1-l1": {
+        title: "Thành phần của nguyên tử",
+        chapterInfo: "Chương 1 - Bài 1",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800 mb-6">
+                <h3 class="text-xl font-bold text-blue-700 dark:text-blue-300 mb-3">1. Cấu trúc chung</h3>
+                <ul class="list-disc pl-5">
+                    <li><strong>Hạt nhân:</strong> Gồm Proton (p, mang điện tích +1, khối lượng ~1 amu) và Neutron (n, không mang điện, ~1 amu).</li>
+                    <li><strong>Vỏ nguyên tử:</strong> Gồm Electron (e, mang điện tích -1, khối lượng ~0,00055 amu).</li>
+                </ul>
+            </div>
+            
+            <img src="./images/hinh-1-2.png" alt="Thí nghiệm Rutherford" class="w-full max-w-md mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 1.2) - Thí nghiệm bắn phá lá vàng của Rutherford</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Khối lượng nguyên tử tập trung gần như toàn bộ ở <strong>hạt nhân</strong> (do electron quá nhẹ). Tuy nhiên, kích thước hạt nhân lại vô cùng nhỏ bé so với không gian của <strong>vỏ nguyên tử</strong>. Nếu nguyên tử là một sân vận động thì hạt nhân chỉ bằng một hạt cát ở giữa sân!</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c1-l1', [{q: 'Hạt nhân nguyên tử gồm những hạt nào?', opts: ['Proton và Electron', 'Neutron và Electron', 'Proton và Neutron', 'Chỉ có Proton'], ans: 'C', exp: 'Hạt nhân nằm ở tâm nguyên tử, chứa proton mang điện dương và neutron không mang điện.'}])"
+    },
+
+    "c1-l2": {
+        title: "Nguyên tố hóa học & Đồng vị",
+        chapterInfo: "Chương 1 - Bài 2",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800 mb-6">
+                <h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-300 mb-3">1. Nguyên tố và Đồng vị</h3>
+                <p><strong>Nguyên tố hóa học:</strong> Là tập hợp các nguyên tử có cùng số đơn vị điện tích hạt nhân (Z).</p>
+                <p><strong>Đồng vị:</strong> Là các nguyên tử có cùng số Proton (Z) nhưng khác nhau số Neutron (N), dẫn đến số khối A khác nhau.</p>
+            </div>
+            
+            <img src="./images/hinh-2-2.png" alt="Đồng vị Hydrogen" class="w-full max-w-md mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 2.2) - Ba đồng vị của Hydrogen: Protium, Deuterium, Tritium</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Vì các đồng vị có số electron giống nhau nên <strong>tính chất hóa học của chúng hoàn toàn giống nhau</strong>. Chúng chỉ khác nhau chút ít về tính chất vật lý (do khối lượng nặng nhẹ khác nhau).</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c1-l2', [{q: 'Các đồng vị của cùng một nguyên tố hóa học khác nhau về đại lượng nào?', opts: ['Số proton', 'Số electron', 'Số neutron', 'Điện tích hạt nhân'], ans: 'C', exp: 'Đồng vị cùng Z (proton) nhưng khác N (neutron) nên khác nhau về số khối A.'}])"
+    },
+
+    "c1-l3": {
+        title: "Cấu trúc vỏ electron nguyên tử",
+        chapterInfo: "Chương 1 - Bài 3",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-purple-50 dark:bg-purple-900/20 rounded-xl border border-purple-100 dark:border-purple-800 mb-6">
+                <h3 class="text-xl font-bold text-purple-700 dark:text-purple-300 mb-3">1. Hình dáng Orbital (AO)</h3>
+                <p><strong>AO s:</strong> Hình cầu, hạt nhân ở tâm.</p>
+                <p><strong>AO p:</strong> Hình số 8 nổi, hướng theo các trục tọa độ Px, Py, Pz.</p>
+            </div>
+            
+            <img src="./images/hinh-3-3.png" alt="Hình dáng Orbital" class="w-full max-w-md mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 3.3) - Hình dạng AO s và AO p</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Cấu hình electron quyết định tính chất: Lớp ngoài cùng có <strong>1-3 electron</strong> là Kim loại (dễ nhường e); có <strong>5-7 electron</strong> là Phi kim (dễ nhận e); có đủ <strong>8 electron</strong> là Khí hiếm (trơ).</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c1-l3', [{q: 'Nguyên tử có 7 electron ở lớp ngoài cùng thường mang tính chất gì?', opts: ['Kim loại', 'Phi kim', 'Khí hiếm', 'Lưỡng tính'], ans: 'B', exp: 'Nguyên tử có 5, 6, 7 electron lớp ngoài cùng dễ dàng nhận thêm electron để đạt octet, thể hiện tính phi kim.'}])"
+    },
+
+    "c2-l67": {
+        title: "Sự biến đổi tuần hoàn (Tích hợp Bán kính & Oxit)",
+        chapterInfo: "Chương 2 - Bài 6 & 7",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-100 dark:border-amber-800 mb-6">
+                <h3 class="text-xl font-bold text-amber-700 dark:text-amber-300 mb-3">1. Quy luật Bán kính & Độ âm điện</h3>
+                <p>Trong 1 <strong>Chu kì (Trái ➔ Phải):</strong> Điện tích hạt nhân tăng, lực hút mạnh hơn &rarr; <strong>Bán kính giảm, Độ âm điện tăng</strong>.</p>
+                <p>Trong 1 <strong>Nhóm A (Trên ➔ Dưới):</strong> Số lớp electron tăng &rarr; <strong>Bán kính tăng, Độ âm điện giảm</strong>.</p>
+            </div>
+            
+            <img src="./images/hinh-6-2.png" alt="Bảng Bán Kính" class="w-full max-w-lg mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 6.2) - Sự biến đổi bán kính nguyên tử</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT (CHUỖI NHÂN QUẢ)</h3>
+                <p>Sự thay đổi bán kính quyết định vị trí đứt gãy phân tử trong nước:</p>
+                <p>• <strong>Bán kính nhỏ (Phi kim):</strong> Hút e mạnh, đứt liên kết ở O-H sinh ra ion H⁺ &rarr; Thể hiện tính <strong>Acid</strong> (Ví dụ: H₂SO₄).</p>
+                <p>• <strong>Bán kính lớn (Kim loại):</strong> Lực hút yếu, đứt liên kết ở R-OH sinh ra ion OH⁻ &rarr; Thể hiện tính <strong>Base</strong> (Ví dụ: NaOH).</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c2-l67', [{q: 'Trong một chu kì, theo chiều tăng của điện tích hạt nhân, bán kính nguyên tử biến đổi như thế nào?', opts: ['Tăng dần', 'Giảm dần', 'Không đổi', 'Tăng rồi giảm'], ans: 'B', exp: 'Trong chu kì, số lớp e không đổi nhưng điện tích hạt nhân (Z) tăng, lực hút hạt nhân với vỏ e tăng làm bán kính giảm.'}])"
+    },
+
+    "c3-l11": {
+        title: "Liên kết Ion",
+        chapterInfo: "Chương 3 - Bài 11",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800 mb-6">
+                <h3 class="text-xl font-bold text-blue-700 dark:text-blue-300 mb-3">1. Sự hình thành</h3>
+                <p>Liên kết ion hình thành bởi lực hút tĩnh điện giữa Cation (Kim loại nhường e) và Anion (Phi kim nhận e).</p>
+            </div>
+            
+            <img src="./images/hinh-11-1.png" alt="Mạng tinh thể NaCl" class="w-full max-w-md mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 11.1) - Mạng tinh thể Sodium Chloride (NaCl)</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Do lực hút tĩnh điện rất mạnh đan xen nhau, các hợp chất ion luôn ở thể <strong>rắn</strong>, có nhiệt độ nóng chảy <strong>rất cao</strong> và <strong>dẫn điện tốt</strong> khi tan trong nước.</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c3-l11', [{q: 'Liên kết ion thường được tạo thành giữa các nguyên tố nào?', opts: ['Kim loại điển hình và phi kim điển hình', 'Hai phi kim với nhau', 'Hai kim loại với nhau', 'Khí hiếm và kim loại'], ans: 'A', exp: 'Kim loại điển hình dễ nhường e, phi kim điển hình dễ nhận e tạo thành các ion trái dấu hút nhau.'}])"
+    },
+
+    "c3-l12": {
+        title: "Liên kết Cộng hóa trị",
+        chapterInfo: "Chương 3 - Bài 12",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-purple-50 dark:bg-purple-900/20 rounded-xl border border-purple-100 dark:border-purple-800 mb-6">
+                <h3 class="text-xl font-bold text-purple-700 dark:text-purple-300 mb-3">1. Xen phủ trục và Xen phủ bên</h3>
+                <p>• <strong>Liên kết Sigma (σ):</strong> Vùng xen phủ nằm dọc theo trục nối 2 hạt nhân. Rất bền vững.</p>
+                <p>• <strong>Liên kết Pi (π):</strong> Vùng xen phủ nằm hai bên trục. Kém bền hơn, dễ đứt gãy trong phản ứng.</p>
+            </div>
+            
+            <img src="./images/hinh-12-9.png" alt="Xen phủ trục" class="w-full max-w-md mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 - Xen phủ trục tạo liên kết Sigma</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Mọi liên kết đơn đều là <strong>1 liên kết σ</strong>. Liên kết đôi luôn gồm <strong>1σ + 1π</strong>. Liên kết ba luôn gồm <strong>1σ + 2π</strong>.</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c3-l12', [{q: 'Liên kết đôi giữa hai nguyên tử luôn bao gồm:', opts: ['Hai liên kết sigma', 'Hai liên kết pi', 'Một liên kết sigma và một liên kết pi', 'Chỉ có liên kết sigma'], ans: 'C', exp: 'Liên kết đôi luôn được cấu tạo từ 1 liên kết sigma bền vững làm trục chính và 1 liên kết pi kém bền.'}])"
+    },
+
+    "c4-l15": {
+        title: "Phản ứng Oxi hóa - Khử",
+        chapterInfo: "Chương 4 - Bài 15",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-rose-50 dark:bg-rose-900/20 rounded-xl border border-rose-100 dark:border-rose-800 mb-6">
+                <h3 class="text-xl font-bold text-rose-700 dark:text-rose-300 mb-3">1. Nguyên tắc cốt lõi</h3>
+                <p>• <strong>Chất Khử:</strong> Nhường electron (Số oxi hóa Tăng).</p>
+                <p>• <strong>Chất Oxi hóa:</strong> Nhận electron (Số oxi hóa Giảm).</p>
+            </div>
+            
+            <img src="./images/hinh-15-1.png" alt="Đèn xì" class="w-full max-w-sm mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 15.1) - Đèn xì oxygen-acetylene (Ứng dụng tỏa nhiệt)</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Ghi nhớ thần chú: <strong>"Khử Cho - O Nhận"</strong>. Quá trình thì luôn gọi tên ngược lại với bản chất của chất (Ví dụ: Chất khử thì tham gia vào quá trình oxi hóa).</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c4-l15', [{q: 'Trong phản ứng hóa học, chất khử là chất:', opts: ['Nhận electron, số oxi hóa giảm', 'Nhường electron, số oxi hóa giảm', 'Nhường electron, số oxi hóa tăng', 'Nhận electron, số oxi hóa tăng'], ans: 'C', exp: 'Chất khử nhường electron đi, do mất điện tích âm nên số oxi hóa của nó tăng lên.'}])"
+    },
+
+    "c5-l17": {
+        title: "Biến thiên Enthalpy",
+        chapterInfo: "Chương 5 - Bài 17",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-100 dark:border-amber-800 mb-6">
+                <h3 class="text-xl font-bold text-amber-700 dark:text-amber-300 mb-3">1. Tỏa nhiệt và Thu nhiệt</h3>
+                <p>• <strong>Tỏa nhiệt (ΔrH < 0):</strong> Phản ứng giải phóng năng lượng ra môi trường.</p>
+                <p>• <strong>Thu nhiệt (ΔrH > 0):</strong> Phản ứng hấp thụ năng lượng từ môi trường.</p>
+            </div>
+            
+            <img src="./images/hinh-17-2.png" alt="Nhiệt lượng kế" class="w-full max-w-sm mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 17.2) - Cấu tạo Nhiệt lượng kế</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Hãy coi hệ phản ứng là một cái ví tiền. Phản ứng Tỏa nhiệt tức là lấy tiền trong ví "cho" môi trường &rarr; Ví bị âm tiền (Dấu âm -). Phản ứng Thu nhiệt là "nhận" tiền từ ngoài vào &rarr; Ví dương tiền (Dấu cộng +).</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c5-l17', [{q: 'Phản ứng đốt cháy củi là phản ứng:', opts: ['Thu nhiệt, ΔrH > 0', 'Thu nhiệt, ΔrH < 0', 'Tỏa nhiệt, ΔrH > 0', 'Tỏa nhiệt, ΔrH < 0'], ans: 'D', exp: 'Đốt cháy củi sinh ra nhiệt làm nóng môi trường (tỏa nhiệt), nên ΔrH mang giá trị âm.'}])"
+    },
+
+    "c6-l19": {
+        title: "Tốc độ phản ứng",
+        chapterInfo: "Chương 6 - Bài 19",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-cyan-50 dark:bg-cyan-900/20 rounded-xl border border-cyan-100 dark:border-cyan-800 mb-6">
+                <h3 class="text-xl font-bold text-cyan-700 dark:text-cyan-300 mb-3">1. 5 Yếu tố ảnh hưởng</h3>
+                <p>Bao gồm: Nồng độ, Áp suất (với chất khí), Diện tích bề mặt tiếp xúc, Nhiệt độ và Chất xúc tác.</p>
+            </div>
+            
+            <img src="./images/hinh-19-5.png" alt="Xúc tác" class="w-full max-w-md mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 19.5) - Vai trò làm giảm năng lượng hoạt hóa của Chất xúc tác</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Nồng độ, áp suất, diện tích và nhiệt độ giúp tăng <strong>số lượng va chạm hiệu quả</strong> giữa các phân tử. Trong khi đó, Chất xúc tác mở ra một "con đường tắt" có <strong>năng lượng hoạt hóa thấp hơn</strong>, giúp phản ứng dễ dàng vượt qua rào cản.</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c6-l19', [{q: 'Chất xúc tác làm tăng tốc độ phản ứng bằng cách nào?', opts: ['Tăng năng lượng hoạt hóa', 'Giảm năng lượng hoạt hóa', 'Tăng nồng độ chất phản ứng', 'Tăng diện tích bề mặt'], ans: 'B', exp: 'Chất xúc tác mở ra một cơ chế phản ứng mới với năng lượng hoạt hóa thấp hơn, giúp các chất dễ dàng phản ứng hơn.'}])"
+    },
+
+    "c7-l21": {
+        title: "Nhóm Halogen",
+        chapterInfo: "Chương 7 - Bài 21 & 22",
+        noidung: `
+        <div class="prose dark:prose-invert max-w-none font-light">
+            <div class="p-5 bg-fuchsia-50 dark:bg-fuchsia-900/20 rounded-xl border border-fuchsia-100 dark:border-fuchsia-800 mb-6">
+                <h3 class="text-xl font-bold text-fuchsia-700 dark:text-fuchsia-300 mb-3">1. Quy luật biến đổi (F, Cl, Br, I)</h3>
+                <p>Từ Fluorine đến Iodine: Tính phi kim giảm dần, tính Oxi hóa giảm dần, Nhiệt độ sôi tăng dần, màu sắc đậm dần.</p>
+            </div>
+            
+            <img src="./images/hinh-21-4.png" alt="Tẩy màu" class="w-full max-w-sm mx-auto rounded-lg shadow-md mb-2 object-contain">
+            <p class="text-center text-sm text-gray-500 mb-6"><i>Nguồn: SGK Hóa học 10 (Hình 21.4) - Tính tẩy màu của khí Chlorine ẩm</i></p>
+
+            <div class="p-5 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 mb-6">
+                <h3 class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mb-3">🎯 KẾT LUẬN BẢN CHẤT</h3>
+                <p>Khí Chlorine khô hoàn toàn không có tính tẩy màu. Sự tẩy màu xảy ra là do khí Chlorine ẩm tác dụng với nước sinh ra <strong>Hypochlorous acid (HClO)</strong> - một chất có tính oxi hóa cực mạnh phá hủy các hạt màu.</p>
+            </div>
+        </div>
+        `,
+        baitap: "generateQuiz('c7-l21', [{q: 'Trong dãy Hydrogen halide, chất nào có nhiệt độ sôi cao bất thường nhất?', opts: ['HCl', 'HF', 'HBr', 'HI'], ans: 'B', exp: 'HF có nhiệt độ sôi cao bất thường do giữa các phân tử HF có khả năng tạo liên kết hydrogen bền vững.'}])"
+    }
+};
